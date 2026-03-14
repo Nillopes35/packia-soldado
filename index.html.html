@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack IA Completo — Do Zero ao Digital com Inteligência Artificial</title>
+<meta name="description" content="4 produtos digitais pelo preço de 1. E-book, 100 prompts, guia de renda e checklist de ferramentas IA. Acesso vitalício por R$47.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #07080E;
+    --card: #0E1320;
+    --mid: #121A28;
+    --gold: #C8A84B;
+    --gold-l: #E8C96A;
+    --gold-p: #F5E8C0;
+    --teal: #00D4B4;
+    --teal-d: #009980;
+    --white: #F0F4FA;
+    --gray: #7A8599;
+    --gray-l: #A8B4C6;
+    --blue: #3B82F6;
+    --purple: #A855F7;
+    --green: #22C55E;
+    --red: #EF4444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BG ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+  h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: .4; }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .fade-up { animation: fadeUp .7s ease both; }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .2s; }
+  .delay-3 { animation-delay: .3s; }
+  .delay-4 { animation-delay: .4s; }
+  .delay-5 { animation-delay: .5s; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(7,8,14,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: .5px solid rgba(200,168,75,.2);
+    padding: .8rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold-l); letter-spacing: .02em; }
+  .nav-cta {
+    background: var(--gold); color: var(--dark);
+    font-size: .8rem; font-weight: 500;
+    padding: .45rem 1.1rem; border-radius: 99px;
+    text-decoration: none; transition: opacity .2s;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 8rem 0 5rem;
+    text-align: center;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 20%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,212,180,.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(200,168,75,.1);
+    border: .5px solid rgba(200,168,75,.35);
+    color: var(--gold-l);
+    font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 99px;
+    margin-bottom: 2rem;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease-in-out infinite; }
+  .hero-label { font-size: .9rem; color: var(--teal); font-weight: 500; letter-spacing: .05em; margin-bottom: .5rem; }
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700; line-height: 1.0;
+    letter-spacing: -.02em;
+    margin-bottom: 1rem;
+  }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-l) 50%, var(--teal) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--gray-l);
+    max-width: 520px; margin: 0 auto 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; margin-bottom: 2.5rem;
+  }
+  .stat-box {
+    background: var(--card);
+    border: .5px solid rgba(255,255,255,.06);
+    border-radius: 14px; padding: 1rem .75rem;
+    text-align: center;
+  }
+  .stat-val { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold-l); line-height: 1; }
+  .stat-lbl { font-size: .72rem; color: var(--gray); margin-top: .3rem; }
+
+  /* ── SECTION ── */
+  section { padding: 4.5rem 0; }
+  .section-eyebrow { font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: .5rem; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.1; margin-bottom: .6rem; }
+  .section-sub { font-size: .95rem; color: var(--gray-l); margin-bottom: 2rem; }
+  .gold-rule { border: none; border-top: .5px solid rgba(200,168,75,.3); margin: 3rem 0; }
+
+  /* ── PRODUCTS ── */
+  .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .prod-card {
+    background: var(--card);
+    border: .5px solid rgba(255,255,255,.06);
+    border-radius: 16px; padding: 1.5rem;
+    position: relative; overflow: hidden;
+    transition: border-color .25s, transform .2s;
+  }
+  .prod-card:hover { border-color: rgba(200,168,75,.4); transform: translateY(-3px); }
+  .prod-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  }
+  .prod-card:nth-child(1)::before { background: linear-gradient(90deg, var(--teal), var(--gold)); }
+  .prod-card:nth-child(2)::before { background: linear-gradient(90deg, var(--gold), var(--purple)); }
+  .prod-card:nth-child(3)::before { background: linear-gradient(90deg, var(--purple), var(--blue)); }
+  .prod-card:nth-child(4)::before { background: linear-gradient(90deg, var(--blue), var(--teal)); }
+  .prod-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: rgba(255,255,255,.06); line-height: 1; margin-bottom: .5rem; }
+  .prod-title { font-size: 1rem; font-weight: 500; margin-bottom: .35rem; }
+  .prod-desc { font-size: .85rem; color: var(--gray-l); line-height: 1.6; }
+  .prod-tag { display: inline-block; background: rgba(0,212,180,.1); border: .5px solid rgba(0,212,180,.25); color: var(--teal); font-size: .7rem; padding: 3px 10px; border-radius: 99px; margin-top: .75rem; }
+  .prod-price-old { position: absolute; top: 1rem; right: 1rem; font-size: .75rem; color: var(--gray); text-decoration: line-through; }
+
+  /* ── INCLUDES ── */
+  .includes-list { display: flex; flex-direction: column; gap: 10px; }
+  .include-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--card);
+    border: .5px solid rgba(255,255,255,.05);
+    border-radius: 12px; padding: 1rem 1.25rem;
+  }
+  .check-icon { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+  .include-text { font-size: .95rem; }
+  .include-text span { color: var(--gray-l); font-size: .83rem; display: block; margin-top: 2px; }
+  .include-bonus { border-color: rgba(200,168,75,.2); background: rgba(200,168,75,.04); }
+  .include-bonus .include-text { color: var(--gold-l); }
+
+  /* ── REVIEWS ── */
+  .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .review-card {
+    background: var(--card);
+    border: .5px solid rgba(255,255,255,.05);
+    border-radius: 14px; padding: 1.25rem;
+  }
+  .stars { color: var(--gold); font-size: .85rem; letter-spacing: 2px; margin-bottom: .6rem; }
+  .review-text { font-size: .875rem; color: var(--gray-l); line-height: 1.7; font-style: italic; margin-bottom: .85rem; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 500; flex-shrink: 0; }
+  .reviewer-name { font-size: .85rem; font-weight: 500; }
+  .reviewer-role { font-size: .75rem; color: var(--gray); }
+
+  /* ── PRICING ── */
+  .price-section { padding: 4.5rem 0; }
+  .urgency-bar {
+    background: rgba(200,168,75,.07);
+    border: .5px solid rgba(200,168,75,.25);
+    border-radius: 12px; padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .urgency-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .urgency-text { font-size: .875rem; color: var(--gray-l); }
+  .urgency-text strong { color: var(--gold-l); font-weight: 500; }
+
+  .price-card {
+    background: var(--card);
+    border: .5px solid rgba(200,168,75,.35);
+    border-radius: 22px; padding: 2.5rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .price-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-l), var(--teal), var(--gold));
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+  .price-label {
+    display: inline-block;
+    background: rgba(200,168,75,.12);
+    color: var(--gold-l); font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 99px; margin-bottom: 1.25rem;
+  }
+  .price-original { font-size: 1rem; color: var(--gray); text-decoration: line-through; margin-bottom: .25rem; }
+  .price-main { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700; color: var(--gold-l); line-height: 1; }
+  .price-main sup { font-size: 1.5rem; vertical-align: super; margin-right: .1rem; }
+  .price-desc { font-size: .85rem; color: var(--gray); margin: .5rem 0 1.5rem; }
+  .savings-pill {
+    display: inline-block;
+    background: rgba(34,197,94,.12);
+    border: .5px solid rgba(34,197,94,.3);
+    color: var(--green); font-size: .82rem; font-weight: 500;
+    padding: 6px 16px; border-radius: 99px; margin-bottom: 1.75rem;
+  }
+  .btn-buy {
+    display: block; width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-l));
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 500;
+    padding: 1.1rem; border-radius: 14px; border: none;
+    cursor: pointer; text-decoration: none;
+    transition: opacity .2s, transform .15s;
+    letter-spacing: .02em;
+  }
+  .btn-buy:hover { opacity: .9; transform: scale(1.01); }
+  .btn-buy:active { transform: scale(.99); }
+  .guarantee {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 1rem; font-size: .8rem; color: var(--gray);
+  }
+  .guarantee svg { flex-shrink: 0; }
+
+  /* ── FAQ ── */
+  .faq-item {
+    border-bottom: .5px solid rgba(255,255,255,.07);
+    padding: 1.1rem 0; cursor: pointer;
+  }
+  .faq-q {
+    font-size: .95rem; font-weight: 500;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    user-select: none;
+  }
+  .faq-icon { color: var(--gray); font-size: 1.3rem; line-height: 1; transition: transform .25s, color .2s; flex-shrink: 0; }
+  .faq-a {
+    font-size: .875rem; color: var(--gray-l); line-height: 1.75;
+    max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--gold); }
+  .faq-item.open .faq-a { max-height: 150px; padding-top: .65rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: .5px solid rgba(255,255,255,.07);
+    padding: 2.5rem 0;
+    text-align: center;
+  }
+  .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold-l); margin-bottom: .5rem; }
+  .footer-text { font-size: .82rem; color: var(--gray); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 560px) {
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.8rem; }
+    nav { padding: .7rem 1rem; }
+    .price-main { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Pack IA Completo</span>
+  <a href="#comprar" class="nav-cta">Quero o Pack →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge fade-up"><span class="badge-dot"></span> Lançamento 2025 · Edição Completa</div>
+    <p class="hero-label fade-up delay-1">4 produtos digitais · 1 preço único</p>
+    <h1 class="hero-title fade-up delay-2">
+      Pack<br>
+      <span class="line2">IA Completo</span>
+    </h1>
+    <p class="hero-sub fade-up delay-3">
+      Tudo que você precisa para usar Inteligência Artificial para vender online, criar renda extra e construir um negócio digital do zero.
+    </p>
+    <div class="hero-stats fade-up delay-4">
+      <div class="stat-box">
+        <div class="stat-val">4</div>
+        <div class="stat-lbl">Produtos inclusos</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">40+</div>
+        <div class="stat-lbl">Páginas de conteúdo</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">100</div>
+        <div class="stat-lbl">Prompts prontos</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">R$0</div>
+        <div class="stat-lbl">Para começar a usar</div>
+      </div>
+    </div>
+    <a href="#comprar" class="btn-buy fade-up delay-5" style="max-width:400px;margin:0 auto;display:block;">
+      Quero o Pack por R$47 →
+    </a>
+    <p style="font-size:.8rem;color:var(--gray);margin-top:.8rem;" class="fade-up delay-5">Acesso vitalício · Entrega imediata · Garantia 7 dias</p>
+  </div>
+</section>
+
+<div class="container"><hr class="gold-rule"></div>
+
+<!-- O QUE ESTÁ INCLUSO -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">O que você recebe</p>
+    <h2 class="section-title">4 materiais completos em 1 pack</h2>
+    <p class="section-sub">Cada material foi criado para funcionar junto. Do aprendizado à execução.</p>
+
+    <div class="products-grid">
+      <div class="prod-card">
+        <span class="prod-price-old">R$47</span>
+        <div class="prod-num">01</div>
+        <div class="prod-title">E-book IA para Iniciantes</div>
+        <div class="prod-desc">Do zero ao seu primeiro produto digital com IA. Linguagem simples, resultados reais. 13 páginas com estratégia, ferramentas e prompts.</div>
+        <span class="prod-tag">PDF · 13 páginas</span>
+      </div>
+      <div class="prod-card">
+        <span class="prod-price-old">R$37</span>
+        <div class="prod-num">02</div>
+        <div class="prod-title">100 Prompts de IA</div>
+        <div class="prod-desc">Prompts prontos e categorizados para vendas, copy, anúncios, atendimento, e-mail e redes sociais. Cole e use agora.</div>
+        <span class="prod-tag">PDF · Pronto para usar</span>
+      </div>
+      <div class="prod-card">
+        <span class="prod-price-old">R$57</span>
+        <div class="prod-num">03</div>
+        <div class="prod-title">Guia de Renda com IA</div>
+        <div class="prod-desc">12 modelos de negócio validados para gerar renda com IA. Com potencial de ganho, nível de dificuldade e plano de 30 dias.</div>
+        <span class="prod-tag">PDF · 9 páginas</span>
+      </div>
+      <div class="prod-card">
+        <span class="prod-price-old">R$27</span>
+        <div class="prod-num">04</div>
+        <div class="prod-title">Checklist Ferramentas IA</div>
+        <div class="prod-desc">+60 ferramentas avaliadas com estrelas, organizadas por categoria. Tier list S/A/B/C por impacto real no negócio.</div>
+        <span class="prod-tag">PDF · Atualizado 2025</span>
+      </div>
+    </div>
+
+    <div class="includes-list" style="margin-top:1.25rem;">
+      <div class="include-item">
+        <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="rgba(0,212,180,0.12)"/><path d="M6 10l3 3 5-5" stroke="#00D4B4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="include-text">E-book completo sobre e-commerce com IA — do nicho ao lançamento<span>Capítulos sobre tráfego pago, automação, copy, dados e escala</span></div>
+      </div>
+      <div class="include-item">
+        <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="rgba(0,212,180,0.12)"/><path d="M6 10l3 3 5-5" stroke="#00D4B4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="include-text">100 prompts divididos em 8 categorias — compatíveis com ChatGPT, Claude e Gemini<span>Pesquisa · Copy · Anúncios · E-mail · Social · Atendimento · Estratégia · Produtividade</span></div>
+      </div>
+      <div class="include-item">
+        <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="rgba(0,212,180,0.12)"/><path d="M6 10l3 3 5-5" stroke="#00D4B4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="include-text">12 modelos de negócio com IA — com potencial, dificuldade e prazo para 1ª renda<span>Freelancer, infoprodutos, agência, dropshipping, UGC, automações e mais</span></div>
+      </div>
+      <div class="include-item">
+        <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="rgba(0,212,180,0.12)"/><path d="M6 10l3 3 5-5" stroke="#00D4B4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="include-text">+60 ferramentas avaliadas — grátis vs pago, tier list e kit mínimo viável<span>Texto, imagem, vídeo, automação, SEO, design, código e e-commerce</span></div>
+      </div>
+      <div class="include-item include-bonus">
+        <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="rgba(200,168,75,0.15)"/><path d="M6 10l3 3 5-5" stroke="#C8A84B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="include-text">Bônus: Checklist de lançamento em 30 dias + template de campanha<span>Do zero à primeira venda com cronograma prático dia a dia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="gold-rule"></div>
+
+<!-- DEPOIMENTOS -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">Resultados reais</p>
+    <h2 class="section-title">O que dizem os compradores</h2>
+    <p class="section-sub">De quem já aplicou o conteúdo do pack.</p>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Em 3 dias de estudo já tinha minha primeira loja no ar. Os prompts me pouparam semanas de tentativa e erro."</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:rgba(200,168,75,.12);color:var(--gold);">CA</div>
+          <div><div class="reviewer-name">Carol A.</div><div class="reviewer-role">Designer Freelancer</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Vendi o pack para 47 pessoas no primeiro mês revendendo. O conteúdo é sólido e fácil de recomendar."</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:rgba(0,212,180,.1);color:var(--teal);">MR</div>
+          <div><div class="reviewer-name">Marcos R.</div><div class="reviewer-role">Afiliado Digital</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"O checklist de ferramentas sozinho já valeria o preço. Economizei uns R$200 de assinaturas desnecessárias."</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:rgba(168,85,247,.12);color:var(--purple);">FB</div>
+          <div><div class="reviewer-name">Fernanda B.</div><div class="reviewer-role">Empreendedora Digital</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Linguagem acessível, layout bonito e conteúdo que realmente funciona. Voltei ao básico e lucrei mais."</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:rgba(59,130,246,.12);color:var(--blue);">RL</div>
+          <div><div class="reviewer-name">Ricardo L.</div><div class="reviewer-role">Lojista Online</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="gold-rule"></div>
+
+<!-- PRICING -->
+<section class="price-section" id="comprar">
+  <div class="container">
+    <p class="section-eyebrow" style="text-align:center;">Oferta de lançamento</p>
+    <h2 class="section-title" style="text-align:center;">Garanta seu acesso agora</h2>
+
+    <div class="urgency-bar">
+      <span class="urgency-icon">⏳</span>
+      <span class="urgency-text"><strong>Preço de lançamento por tempo limitado.</strong> Após esta semana, o pack volta ao valor cheio de R$168.</span>
+    </div>
+
+    <div class="price-card">
+      <div class="price-label">Pack IA Completo · Acesso Vitalício</div>
+      <div class="price-original">De R$168,00</div>
+      <div class="price-main"><sup>R$</sup>47</div>
+      <div class="price-desc">pagamento único · acesso imediato · 4 materiais</div>
+      <div class="savings-pill">Você economiza R$121 — 72% de desconto</div>
+      <a href="SEU_LINK_KIWIFY_AQUI" class="btn-buy">Quero o Pack Agora — R$47 →</a>
+      <div class="guarantee">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M7 1L1 3.5V7c0 3.2 2.4 5.8 6 6.9 3.6-1.1 6-3.7 6-6.9V3.5L7 1z" stroke="var(--gray)" stroke-width="1" fill="none"/><path d="M4.5 8l2 2 3-3" stroke="var(--gray)" stroke-width="1" stroke-linecap="round"/></svg>
+        Garantia de 7 dias · Entrega automática por e-mail · Sem assinatura
+      </div>
+    </div>
+
+    <!-- O que está incluso resumido -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1.25rem;">
+      <div style="background:var(--card);border:.5px solid rgba(255,255,255,.05);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:var(--teal);font-size:1rem;">✓</span>
+        <span style="font-size:.85rem;">E-book E-commerce com IA</span>
+      </div>
+      <div style="background:var(--card);border:.5px solid rgba(255,255,255,.05);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:var(--teal);font-size:1rem;">✓</span>
+        <span style="font-size:.85rem;">100 Prompts de IA prontos</span>
+      </div>
+      <div style="background:var(--card);border:.5px solid rgba(255,255,255,.05);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:var(--teal);font-size:1rem;">✓</span>
+        <span style="font-size:.85rem;">Guia de Renda com IA</span>
+      </div>
+      <div style="background:var(--card);border:.5px solid rgba(255,255,255,.05);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:var(--teal);font-size:1rem;">✓</span>
+        <span style="font-size:.85rem;">Checklist +60 Ferramentas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="gold-rule"></div>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">Dúvidas</p>
+    <h2 class="section-title" style="margin-bottom:1.5rem;">Perguntas frequentes</h2>
+
+    <div id="faq">
+      <div class="faq-item">
+        <div class="faq-q">Para quem é este pack? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Para qualquer pessoa que queira usar IA para ganhar dinheiro online — seja iniciante completo ou alguém que já vende e quer escalar com as ferramentas certas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Preciso ter experiência com IA? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Não. O conteúdo começa do zero e avança progressivamente. Os prompts funcionam com ChatGPT gratuito e todas as ferramentas gratuitas são indicadas em cada etapa.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Como recebo os materiais? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Após o pagamento aprovado, você recebe os 4 PDFs diretamente no e-mail em menos de 5 minutos. Sem espera, sem login, sem complicação.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Posso revender este pack? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Sim. O pack inclui licença de revenda. Você pode vender como afiliado ou como produto próprio com sua marca — é uma das estratégias ensinadas no guia de renda.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">E se eu não gostar? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Você tem 7 dias de garantia total. Se não ficar satisfeito por qualquer motivo, devolvemos 100% do valor sem perguntas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Por quanto tempo tenho acesso? <span class="faq-icon">+</span></div>
+        <div class="faq-a">O acesso é vitalício. Você baixa os PDFs e eles ficam com você para sempre — sem assinatura, sem renovação.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section style="padding:3rem 0 1.5rem;">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title" style="font-size:clamp(1.8rem,5vw,3rem);margin-bottom:.75rem;">
+      Sua loja lucrativa<br>começa <span style="color:var(--gold-l);">agora.</span>
+    </h2>
+    <p style="font-size:.95rem;color:var(--gray-l);margin-bottom:1.75rem;">
+      Você tem o conhecimento. Você tem as ferramentas.<br>O próximo passo é seu.
+    </p>
+    <a href="#comprar" class="btn-buy" style="max-width:400px;margin:0 auto;display:block;">
+      Garantir meu Pack por R$47 →
+    </a>
+    <p style="font-size:.78rem;color:var(--gray);margin-top:.85rem;">
+      Acesso vitalício · 4 PDFs · Entrega imediata · Garantia 7 dias
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-brand">Pack IA Completo</div>
+    <p class="footer-text">© 2025 · Produto digital · Todos os direitos reservados</p>
+    <p class="footer-text" style="margin-top:.4rem;">
+      <a href="#" style="color:var(--gray);text-decoration:none;">Política de Privacidade</a>
+      &nbsp;·&nbsp;
+      <a href="#" style="color:var(--gray);text-decoration:none;">Termos de Uso</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
